@@ -24,6 +24,30 @@
           "value": "该公式询问规则 10–245 的精确密度极限是否在整个混合概率范围内都与三阶局部结构近似的预测一致。"
         }
       },
+      "review": {
+        "boundary_cases": "Both deterministic cases are included. At λ=0 rule 10 is chosen and the proposed limit is 1/4. At λ=1 rule 245 is chosen and the proposed limit is 3/4.",
+        "correspondence": {
+          "conclusion": "For every real λ in the closed unit interval, the one-site density converges over natural-number time to 1/4 + λ/2.",
+          "correspondence": "The exact finite-block recursion propagates the infinite-lattice marginals of §2. It uses the §3.2 table and the Tendsto target gives the §5 limit.",
+          "definitions": "The cylinder recursion sums over all assignments of a block’s n+2 parent sites and multiplies the conditional probabilities. Density is the all-true one-site probability.",
+          "hypotheses": "The integer lattice starts from independent fair Bernoulli sites with binary states. Updates are synchronous and conditionally independent, using rules 10 and 245 with weights 1−λ and λ.",
+          "reviewer": "site-review-RH856jE2ZVljt3ktIc6WCkuSyB7lPXiP5dDm7X87UgE",
+          "scope": "This is the limit for rule 10–245 from the specified initialization. The adjacent question about the third-order approximation for a different rule is separate.",
+          "source_statement": "In the first example of the last paragraph of §5, p. 22, the authors ask whether the exact asymptotic density is 1/4 + λ/2 for diploid rule 10–245."
+        },
+        "dependencies": "The model and kernel are in §2 and §3.2, and the target imports Mathlib for finite sums and real limits. The cited TrureTuring declaration is a separate proof reference.",
+        "domains": "Sites lie on the integer lattice, states are binary, time is natural-valued starting at zero, and mixing probabilities and densities are real.",
+        "evidence": {
+          "audit_sha256": "e0460099715a8b9e5f9c70214ab80ecdb9e1f200fc69cd54b6e6f246eb936243",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5190939acdfe5dad56c49a7a23e6fa0f83726c737a12949bcd00fa6e519feabc"
+        },
+        "nonvacuity": "Every specific initial n-block has weight (1/2)^n. The closed interval includes two deterministic cases and the stochastic interior case λ=1/2.",
+        "preparer": "site-publication-e390652ea85eaf231d9fc1c973b42b2d43c57263",
+        "reviewer": "site-review-RH856jE2ZVljt3ktIc6WCkuSyB7lPXiP5dDm7X87UgE",
+        "source_sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57",
+        "target_digest": "ae283dbba372c61e145446560a5b207d2bda232e0f878bd64cf6e7a81f6907d9"
+      },
       "source": {
         "authors": [
           "Henryk Fukś",
@@ -35,7 +59,7 @@
         "revision": "e390652ea85eaf231d9fc1c973b42b2d43c57263",
         "sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae283dbba372c61e145446560a5b207d2bda232e0f878bd64cf6e7a81f6907d9"
     }
   }
