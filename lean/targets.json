@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070925-1590-fuks-fates-2026-diploid-10-245-density",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the diploid cellular automaton 10–245 on the infinite lattice $\\mathbb{Z}$, started from the symmetric Bernoulli law. At each time step, sites update simultaneously and, conditional on the current configuration, independently use rule 10 with probability $1-\\lambda$ and rule 245 with probability $\\lambda$.\n\nLet $d_t(\\lambda)=\\Pr(s_i(t)=1)$ be the density at time $t$, which is independent of $i$ by translation invariance. Does the following identity hold for every $\\lambda\\in[0,1]$?\n\n$$\\lim_{t\\to\\infty} d_t(\\lambda)=\\frac{1}{4}+\\frac{\\lambda}{2}.$$",
+          "title": "Fukś–Fatès question on the exact asymptotic density of diploid rule 10–245",
+          "value": "The formula asks whether the true density of rule 10–245 agrees exactly with the third-order local structure prediction for the full range of mixing probabilities."
+        },
+        "zh": {
+          "statement": "考虑无限格点 $\\mathbb{Z}$ 上的二倍体元胞自动机 10–245，初始分布为对称伯努利分布。每一步，各格点同时更新。在给定当前构型的条件下，各格点独立地以概率 $1-\\lambda$ 采用规则 10，以概率 $\\lambda$ 采用规则 245。\n\n设 $d_t(\\lambda)=\\Pr(s_i(t)=1)$ 为时刻 $t$ 的密度。由平移不变性，这个概率与 $i$ 无关。对每个 $\\lambda\\in[0,1]$，是否都有下式成立？\n\n$$\\lim_{t\\to\\infty} d_t(\\lambda)=\\frac{1}{4}+\\frac{\\lambda}{2}.$$",
+          "title": "Fukś–Fatès 关于二倍体规则 10–245 精确渐近密度的问题",
+          "value": "该公式询问规则 10–245 的精确密度极限是否在整个混合概率范围内都与三阶局部结构近似的预测一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henryk Fukś",
+          "Nazim Fatès"
+        ],
+        "locator": "arXiv:2607.01917v1, §5 (Conclusions), p. 22, final paragraph before Acknowledgments, the question for rule 10–245. See §2, Eq. (2) and the density definition, p. 5, and the rule table in §3.2, p. 10.",
+        "path": "README.md",
+        "prior_credit": "Henryk Fukś and Nazim Fatès posed the question after obtaining the formula by third-order local structure approximation in §3.2. TrureTuring’s fixed Diploid10245Density.result certifies the block probability laws and proves both the exact density for every time t ≥ 1 and the requested limit.",
+        "revision": "e390652ea85eaf231d9fc1c973b42b2d43c57263",
+        "sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57"
+      },
+      "state": "preparing",
+      "target_digest": "ae283dbba372c61e145446560a5b207d2bda232e0f878bd64cf6e7a81f6907d9"
+    }
+  }
 }
