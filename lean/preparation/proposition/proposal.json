@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the diploid cellular automaton 10–245 on the infinite lattice $\\mathbb{Z}$, started from the symmetric Bernoulli law. At each time step, sites update simultaneously and, conditional on the current configuration, independently use rule 10 with probability $1-\\lambda$ and rule 245 with probability $\\lambda$.",
+      "id": "infinite-synchronous-update",
+      "lean_fragment": "noncomputable def FuksFatesDiploid10245.evolve (lam : ℝ)\n    (R : (n : ℕ) → (Fin n → Bool) → ℝ) (n : ℕ) (b : Fin n → Bool) : ℝ :=\n  ∑ a : Fin (n + 2) → Bool,\n    (∏ j : Fin n, FuksFatesDiploid10245.w lam (b j) (a j.castSucc.castSucc)\n      (a j.succ.castSucc) (a j.succ.succ)) * R (n + 2) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially the sites are independent, each with probability $1/2$ of being in state $1$.",
+      "id": "fair-bernoulli-start",
+      "lean_fragment": "noncomputable def FuksFatesDiploid10245.P (lam : ℝ) : ℕ → (n : ℕ) → (Fin n → Bool) → ℝ :=\n  Nat.rec (motive := fun _ : ℕ => (n : ℕ) → (Fin n → Bool) → ℝ)\n    (fun n _ => (1 / ((2 : ℕ) : ℝ)) ^ n) (fun _ R => FuksFatesDiploid10245.evolve lam R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $(x,y,z)$ are the left, centre and right states, rule 10 outputs $(1-x)z$ and rule 245 outputs $1-(1-x)z$. Thus the probability of output $1$ is $\\lambda+(1-2\\lambda)(1-x)z$.",
+      "id": "rule-kernel",
+      "lean_fragment": "def FuksFatesDiploid10245.rule10 (x _y z : Bool) : Bool := (!x) && z\n\ndef FuksFatesDiploid10245.rule245 (x y z : Bool) : Bool :=\n  !(FuksFatesDiploid10245.rule10 x y z)\n\nnoncomputable def FuksFatesDiploid10245.p (lam : ℝ) (x y z : Bool) : ℝ :=\n  (1 - lam) * ((Bool.toNat (FuksFatesDiploid10245.rule10 x y z) : ℕ) : ℝ) +\n    lam * ((Bool.toNat (FuksFatesDiploid10245.rule245 x y z) : ℕ) : ℝ)\n\nnoncomputable def FuksFatesDiploid10245.w (lam : ℝ) (b x y z : Bool) : ℝ :=\n  if b then FuksFatesDiploid10245.p lam x y z else 1 - FuksFatesDiploid10245.p lam x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d_t(\\lambda)=\\Pr(s_i(t)=1)$ be the density at time $t$, which is independent of $i$ by translation invariance.",
+      "id": "one-site-density",
+      "lean_fragment": "noncomputable def FuksFatesDiploid10245.d (lam : ℝ) (t : ℕ) : ℝ :=\n  FuksFatesDiploid10245.P lam t 1 (fun _ => true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every $\\lambda\\in[0,1]$?",
+      "id": "closed-parameter-range",
+      "lean_fragment": "  ∀ lam ∈ Set.Icc (0 : ℝ) 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{t\\to\\infty} d_t(\\lambda)=\\frac{1}{4}+\\frac{\\lambda}{2}.$$",
+      "id": "positive-density-limit",
+      "lean_fragment": "    Tendsto (fun t : ℕ => FuksFatesDiploid10245.d lam t) atTop\n      (𝓝 (1 / ((4 : ℕ) : ℝ) + lam / ((2 : ℕ) : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e390652ea85eaf231d9fc1c973b42b2d43c57263",
+  "reading": {
+    "en": {
+      "contribution": "The finite-block recursion encodes the exact conditional update law and states convergence of the one-site probability from a fair Bernoulli start for each real mixing parameter in [0,1].",
+      "credit": "Henryk Fukś and Nazim Fatès posed the question in §5 of arXiv:2607.01917v1. TrureTuring’s fixed Diploid10245Density.result proves the limit and the stronger equality from time one onward.",
+      "motivation": "The third-order local structure prediction closely matches simulations of rule 10–245. The question asks whether this expression gives the exact density for the stochastic process.",
+      "statement": "Consider the diploid cellular automaton 10–245 on the infinite lattice $\\mathbb{Z}$, started from the symmetric Bernoulli law. At each time step, sites update simultaneously and, conditional on the current configuration, independently use rule 10 with probability $1-\\lambda$ and rule 245 with probability $\\lambda$.\n\nLet $d_t(\\lambda)=\\Pr(s_i(t)=1)$ be the density at time $t$, which is independent of $i$ by translation invariance. Does the following identity hold for every $\\lambda\\in[0,1]$?\n\n$$\\lim_{t\\to\\infty} d_t(\\lambda)=\\frac{1}{4}+\\frac{\\lambda}{2}.$$",
+      "title": "Fukś–Fatès question on the exact asymptotic density of diploid rule 10–245"
+    },
+    "zh": {
+      "contribution": "精确的有限字块递推编码无限格点更新，并陈述从公平伯努利初始分布出发，闭区间 [0,1] 内每个实混合参数下的单格密度极限。",
+      "credit": "Henryk Fukś 与 Nazim Fatès 在 arXiv:2607.01917v1 第 5 节提出此问。TrureTuring 的固定声明 Diploid10245Density.result 证明极限，并给出从第一步起成立的更强等式。",
+      "motivation": "规则 10–245 的三阶局部结构预测与数值实验几乎重合。原题询问这个表达式是否给出随机过程本身的精确渐近密度。",
+      "statement": "考虑无限格点 $\\mathbb{Z}$ 上的二倍体元胞自动机 10–245，初始分布为对称伯努利分布。每一步，各格点同时更新。在给定当前构型的条件下，各格点独立地以概率 $1-\\lambda$ 采用规则 10，以概率 $\\lambda$ 采用规则 245。\n\n设 $d_t(\\lambda)=\\Pr(s_i(t)=1)$ 为时刻 $t$ 的密度。由平移不变性，这个概率与 $i$ 无关。对每个 $\\lambda\\in[0,1]$，是否都有下式成立？\n\n$$\\lim_{t\\to\\infty} d_t(\\lambda)=\\frac{1}{4}+\\frac{\\lambda}{2}.$$",
+      "title": "Fukś–Fatès 关于二倍体规则 10–245 精确渐近密度的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070925-1590-fuks-fates-2026-diploid-10-245-density",
+  "review_scope": {
+    "boundary_cases": "Both deterministic cases are included. At λ=0 rule 10 is chosen and the proposed limit is 1/4. At λ=1 rule 245 is chosen and the proposed limit is 3/4.",
+    "correspondence": {
+      "conclusion": "For every real λ in the closed unit interval, the one-site density converges over natural-number time to 1/4 + λ/2.",
+      "correspondence": "The exact finite-block recursion propagates the infinite-lattice marginals of §2. It uses the §3.2 table and the Tendsto target gives the §5 limit.",
+      "definitions": "The cylinder recursion sums over all assignments of a block’s n+2 parent sites and multiplies the conditional probabilities. Density is the all-true one-site probability.",
+      "hypotheses": "The integer lattice starts from independent fair Bernoulli sites with binary states. Updates are synchronous and conditionally independent, using rules 10 and 245 with weights 1−λ and λ.",
+      "reviewer": "site-review-RH856jE2ZVljt3ktIc6WCkuSyB7lPXiP5dDm7X87UgE",
+      "scope": "This is the limit for rule 10–245 from the specified initialization. The adjacent question about the third-order approximation for a different rule is separate.",
+      "source_statement": "In the first example of the last paragraph of §5, p. 22, the authors ask whether the exact asymptotic density is 1/4 + λ/2 for diploid rule 10–245."
+    },
+    "dependencies": "The model and kernel are in §2 and §3.2, and the target imports Mathlib for finite sums and real limits. The cited TrureTuring declaration is a separate proof reference.",
+    "domains": "Sites lie on the integer lattice, states are binary, time is natural-valued starting at zero, and mixing probabilities and densities are real.",
+    "nonvacuity": "Every specific initial n-block has weight (1/2)^n. The closed interval includes two deterministic cases and the stochastic interior case λ=1/2.",
+    "preparer": "site-publication-e390652ea85eaf231d9fc1c973b42b2d43c57263",
+    "reviewer": "site-review-RH856jE2ZVljt3ktIc6WCkuSyB7lPXiP5dDm7X87UgE",
+    "source_sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57",
+    "target_digest": "ae283dbba372c61e145446560a5b207d2bda232e0f878bd64cf6e7a81f6907d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henryk Fukś",
+      "Nazim Fatès"
+    ],
+    "locator": "arXiv:2607.01917v1, §5 (Conclusions), p. 22, final paragraph before Acknowledgments, the question for rule 10–245. See §2, Eq. (2) and the density definition, p. 5, and the rule table in §3.2, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Henryk Fukś and Nazim Fatès posed the question after obtaining the formula by third-order local structure approximation in §3.2. TrureTuring’s fixed Diploid10245Density.result certifies the block probability laws and proves both the exact density for every time t ≥ 1 and the requested limit.",
+    "revision": "e390652ea85eaf231d9fc1c973b42b2d43c57263",
+    "sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57"
+  },
+  "source_digest": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57",
+  "sources": {
+    "README.md": {
+      "sha256": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen scoped BigOperators Topology\nopen Filter\n\n/-!\nThe transition kernel is from Fukś and Fatès, arXiv:2607.01917v1, §§2 and 3.2.\nThe finite block definitions follow TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4.\nThe target is the density limit asked for in §5.\n-/\n\ndef FuksFatesDiploid10245.rule10 (x _y z : Bool) : Bool := (!x) && z\n\ndef FuksFatesDiploid10245.rule245 (x y z : Bool) : Bool :=\n  !(FuksFatesDiploid10245.rule10 x y z)\n\nnoncomputable def FuksFatesDiploid10245.p (lam : ℝ) (x y z : Bool) : ℝ :=\n  (1 - lam) * ((Bool.toNat (FuksFatesDiploid10245.rule10 x y z) : ℕ) : ℝ) +\n    lam * ((Bool.toNat (FuksFatesDiploid10245.rule245 x y z) : ℕ) : ℝ)\n\nnoncomputable def FuksFatesDiploid10245.w (lam : ℝ) (b x y z : Bool) : ℝ :=\n  if b then FuksFatesDiploid10245.p lam x y z else 1 - FuksFatesDiploid10245.p lam x y z\n\n/-- An interval of length n has n + 2 parents, with independent updates conditional on them. -/\nnoncomputable def FuksFatesDiploid10245.evolve (lam : ℝ)\n    (R : (n : ℕ) → (Fin n → Bool) → ℝ) (n : ℕ) (b : Fin n → Bool) : ℝ :=\n  ∑ a : Fin (n + 2) → Bool,\n    (∏ j : Fin n, FuksFatesDiploid10245.w lam (b j) (a j.castSucc.castSucc)\n      (a j.succ.castSucc) (a j.succ.succ)) * R (n + 2) a\n\n/-- Block probabilities from the symmetric Bernoulli initial law. -/\nnoncomputable def FuksFatesDiploid10245.P (lam : ℝ) : ℕ → (n : ℕ) → (Fin n → Bool) → ℝ :=\n  Nat.rec (motive := fun _ : ℕ => (n : ℕ) → (Fin n → Bool) → ℝ)\n    (fun n _ => (1 / ((2 : ℕ) : ℝ)) ^ n) (fun _ R => FuksFatesDiploid10245.evolve lam R)\n\nnoncomputable def FuksFatesDiploid10245.d (lam : ℝ) (t : ℕ) : ℝ :=\n  FuksFatesDiploid10245.P lam t 1 (fun _ => true)\n\ndef wishpool_target_prop : Prop :=\n  ∀ lam ∈ Set.Icc (0 : ℝ) 1,\n    Tendsto (fun t : ℕ => FuksFatesDiploid10245.d lam t) atTop\n      (𝓝 (1 / ((4 : ℕ) : ℝ) + lam / ((2 : ℕ) : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "ae283dbba372c61e145446560a5b207d2bda232e0f878bd64cf6e7a81f6907d9"
+  },
+  "target_id": "proposition"
+}

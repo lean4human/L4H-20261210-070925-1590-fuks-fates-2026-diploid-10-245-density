@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one uses a three-site parent word including both exterior sites. At length zero the product is empty.",
+      "clause": "infinite-synchronous-update",
+      "conclusion": "The weighted sum propagates the exact finite-block distribution one time step by total probability.",
+      "definitions": "The Fin indices access consecutive sites j, j+1, and j+2. There is no periodic wraparound.",
+      "dependencies": "The operation uses the local transition weights w and finite sums and products over words and sites.",
+      "hypotheses": "Conditionally on the parent word, simultaneous site updates are independent, which is why the conditional weights multiply.",
+      "nonvacuity": "Already at length one the sum has eight possible binary parent words at which it evaluates the local kernel.",
+      "quantifiers": "The recursion sums over all parent words of length n+2 for each prescribed output word of length n.",
+      "scope_and_credit": "The infinite binary lattice and the independent update rule come from the authors’ abstract and §2. The cylinder encoding follows the cited TrureTuring revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty block has weight one and each one-site symbol has weight one half, also at both parameter endpoints.",
+      "clause": "fair-bernoulli-start",
+      "conclusion": "The base of Nat.rec fixes the initial distribution and the step applies evolve to advance one full time step.",
+      "definitions": "The base of P is the product weight (1/2)^n, which fixes all fair Bernoulli cylinder probabilities.",
+      "dependencies": "The initialization is built into Nat.rec and the explicit real power, without any unspecified initial configuration.",
+      "hypotheses": "Every initial site independently has equal probability of the two binary states, as specified in §2.",
+      "nonvacuity": "All 2^n assignments have positive probability (1/2)^n at time zero, so the total initial probability is one.",
+      "quantifiers": "At natural time zero every specific binary word of each finite length n is assigned the same probability.",
+      "scope_and_credit": "The initial law comes from Fukś and Fatès, §2, p. 5, and is the law for their theoretical density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At each endpoint the selected rule is deterministic. The output-zero weight is 1−p at every admissible λ.",
+      "clause": "rule-kernel",
+      "conclusion": "The output-one weight is 1−λ on 001 and 011 and λ on the other six triples, matching the table.",
+      "definitions": "Rule 10 is (!x) && z and rule 245 complements its output. The real mixture is λ+(1−2λ)(1−x)z.",
+      "dependencies": "Boolean rules, real coercions of Bool.toNat, and the mixture of Eq. (2) supply the two output weights.",
+      "hypotheses": "Rule 10 has coefficient 1−λ and the second rule, 245, has coefficient λ as in Eq. (2).",
+      "nonvacuity": "Every binary triple gives two complementary weights whose sum is one throughout the parameter interval.",
+      "quantifiers": "The kernel is evaluated on every ordered binary neighborhood and both possible output states.",
+      "scope_and_credit": "The complementary rule outputs and their order match the table of Fukś and Fatès in §3.2, p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density at time zero is one half. Its definition contains no parameter division at either endpoint.",
+      "clause": "one-site-density",
+      "conclusion": "Lean d is exactly the probability of being in state one, the single scalar quantity whose limit is asked for.",
+      "definitions": "The length-one word fun _ => true represents the event that a site is in state one.",
+      "dependencies": "The definition evaluates P at length one and uses the source’s identification of expected binary state with the probability of one.",
+      "hypotheses": "The fair Bernoulli law is translation invariant and the same local update at every site preserves this property.",
+      "nonvacuity": "The length-one binary block has two states, and the all-true block is an event in the prescribed law.",
+      "quantifiers": "Density is defined at each natural time and the same one-site marginal applies at every integer site.",
+      "scope_and_credit": "The theoretical quantity is defined in §2, p. 5, where the authors separately define empirical density on a finite ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership includes zero and one, with deterministic rule 10 at zero and deterministic rule 245 at one.",
+      "clause": "closed-parameter-range",
+      "conclusion": "The proposition requires the time limit for each admissible λ, holding λ fixed as time tends to infinity.",
+      "definitions": "Set.Icc is the closed interval with the real endpoints zero and one.",
+      "dependencies": "The closed range and endpoint meaning come from the definition in §2, p. 5, at and immediately after Eq. (2).",
+      "hypotheses": "The interval restriction ensures that both rule weights are nonnegative and that together they sum to one.",
+      "nonvacuity": "The interval contains both endpoints as well as the interior point 1/2, where both update rules receive positive weight.",
+      "quantifiers": "The outer binder quantifies every real λ satisfying both 0 ≤ λ and λ ≤ 1.",
+      "scope_and_credit": "The domain is inherited from the paper’s definition. It includes all admissible real values, including those between simulation samples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit values at λ=0, 1/2 and 1 are 1/4, 1/2 and 3/4 respectively.",
+      "clause": "positive-density-limit",
+      "conclusion": "The proposition affirms convergence to exactly the real value 1/4 + λ/2 as asked in §5.",
+      "definitions": "Tendsto atTop with the real neighborhood filter expresses the ordinary limit of that sequence.",
+      "dependencies": "The target uses d and real topology. The last conjunct of the fixed upstream claim is the proof reference for this limit.",
+      "hypotheses": "The sequence uses the exact rule 10–245 recursion and the prescribed fair Bernoulli initialization.",
+      "nonvacuity": "The sequence is defined at all natural times, with initial density one half and a finite conditional recursion at each step.",
+      "quantifiers": "At each fixed admissible λ, the density is a real sequence indexed by naturals tending to infinity.",
+      "scope_and_credit": "Fukś and Fatès give the approximation in §3.2 and ask for the exact value in §5. TrureTuring supplies the later formal answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5190939acdfe5dad56c49a7a23e6fa0f83726c737a12949bcd00fa6e519feabc",
+  "repository": "lean4human/L4H-20261210-070925-1590-fuks-fates-2026-diploid-10-245-density",
+  "reviewer_operation": "site-review-RH856jE2ZVljt3ktIc6WCkuSyB7lPXiP5dDm7X87UgE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first example of the last paragraph of §5 asks for the exact asymptotic density of rule 10–245. The table in §3.2 fixes the rule kernel and §2 fixes the infinite-lattice dynamics, fair Bernoulli start, exact density and full parameter range. All of those obligations are anchored to the frozen target. The neighboring question asks about a different rule and is independent. The authors supply a third-order approximation and explicitly ask for an exact demonstration.",
+  "source_digest": "295e663f8feb3857544d9b6e4af09c07fc2b172afede5626bf69b5c388572f57",
+  "target_id": "proposition"
+}
